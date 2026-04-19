@@ -1,0 +1,25 @@
+<form [formGroup]="postForm" (ngSubmit)="submitPost()" class="post-form">
+  <div class="form-group">
+    <input type="text" formControlName="user" placeholder="User" />
+
+    <div *ngIf="postForm.get('user')?.touched && postForm.get('user')?.invalid">
+      <div *ngIf="postForm.get('user')?.errors?.['required']">User is required</div>
+      <div *ngIf="postForm.get('user')?.errors?.['minlength']">
+        User must be at least 3 characters
+      </div>
+      <div *ngIf="postForm.get('user')?.errors?.['maxlength']">
+        User cannot be more than 20 characters
+      </div>
+    </div>
+  </div>
+
+  <div class="form-group">
+    <textarea formControlName="content" placeholder="Content"></textarea>
+
+    <div *ngIf="postForm.get('content')?.invalid && postForm.get('content')?.touched">
+      Content is required
+    </div>
+  </div>
+
+  <button type="submit" [disabled]="postForm.invalid">Create Post</button>
+</form>

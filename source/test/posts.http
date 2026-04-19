@@ -1,0 +1,35 @@
+@baseUrl = http://localhost:5000
+
+### Get all posts
+GET {{baseUrl}}/posts
+Authorization: Bearer ABC
+Accept: application/json
+
+
+### Get post by id
+GET {{baseUrl}}/posts/1
+Authorization: Bearer ABC
+Accept: application/json
+
+### Create a new post
+POST {{baseUrl}}/posts
+Authorization: Bearer ABC
+Content-Type: application/json
+
+{
+  "user": "Son",
+  "content": "My first post"
+}
+
+### Update post by id
+PUT {{baseUrl}}/posts/1
+Content-Type: application/json
+
+{
+  "user": "Son Updated",
+  "content": "Updated post content"
+}
+
+### Delete post by id
+DELETE {{baseUrl}}/posts/2
+Accept: application/json

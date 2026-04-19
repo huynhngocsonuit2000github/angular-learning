@@ -1,0 +1,52 @@
+.post {
+  max-width: 760px;
+  margin: 24px auto;
+  padding: 20px;
+  background: #f7f7f9;
+  border: 1px solid #ddd;
+  border-radius: 14px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+
+  h3 {
+    margin: 0 0 20px;
+    font-size: 32px;
+    font-weight: 700;
+    color: #4f5d7a;
+  }
+
+  > p {
+    margin: 0 0 18px;
+    padding: 28px 24px;
+    background: #007ea7;
+    color: white;
+    font-size: 22px;
+    font-weight: 600;
+    line-height: 1.5;
+    border-radius: 8px;
+  }
+
+  .actions {
+    margin-bottom: 24px;
+
+    button {
+      padding: 10px 16px;
+      border: none;
+      border-radius: 6px;
+      background: linear-gradient(to bottom, #6b8fd6, #4f72c2);
+      color: white;
+      font-size: 15px;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+
+      &:hover {
+        opacity: 0.95;
+      }
+    }
+
+    span {
+      margin-left: 12px;
+      font-size: 15px;
+      color: #555;
+    }
+  }
+}

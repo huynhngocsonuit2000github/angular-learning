@@ -1,0 +1,10 @@
+<div class="comments">
+  <h4>Comments</h4>
+  <ul>
+    <li *ngFor="let comment of post.comments">{{ comment }}</li>
+  </ul>
+
+  <input [(ngModel)]="content" placeholder="Add a comment" />
+  <button (click)="addComment()">Post</button>
+  <button (click)="unlikeComment()">Unlike 2</button>
+</div>

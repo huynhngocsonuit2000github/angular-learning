@@ -1,0 +1,15 @@
+<div *ngFor="let post of userPosts" class="post">
+  <h3>{{ post.user | lowercase }}</h3>
+  <p>{{ post.content }}</p>
+
+  <div class="actions">
+    <button (click)="toggleLike(post.id)">
+      {{ likePosts.has(post.id) ? 'Unlike' : 'Like' }}
+    </button>
+    <span *ngIf="likePosts.has(post.id)">You liked this post!</span>
+  </div>
+
+  <app-comment [post]="post" *appUam="'Admin'" (unlikeEvent)="handleUnlike($event)"></app-comment>
+</div>
+
+<app-new-post (postCreated)="onPostCreated($event)"></app-new-post>
