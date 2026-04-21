@@ -1,0 +1,32 @@
+@baseUrl = http://localhost:5000
+
+### Get all todos
+GET {{baseUrl}}/todos
+Accept: application/json
+
+
+### Get todo by id
+GET {{baseUrl}}/todos/1
+Accept: application/json
+
+### Create a new todo
+POST {{baseUrl}}/todos
+Content-Type: application/json
+
+{
+  "title": "My first todo",
+  "isCompleted": false
+}
+
+### Update todo by id
+PUT {{baseUrl}}/todos/3
+Content-Type: application/json
+
+{
+  "title": "Updated todo title",
+  "isCompleted": true
+}
+
+### Delete todo by id
+DELETE {{baseUrl}}/todos/3
+Accept: application/json

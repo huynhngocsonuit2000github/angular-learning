@@ -1,0 +1,47 @@
+<div class="todo-container">
+  <div class="todo-header">
+    <h2>Todo List</h2>
+    <p>Stay organized and get things done</p>
+  </div>
+
+  <div class="todo-input-row">
+    <input #todoTitle type="text" placeholder="Enter todo title..." />
+    <button (click)="addTodo(todoTitle.value); todoTitle.value = ''">Add</button>
+  </div>
+
+  <div class="todo-status">
+    <div class="status-box">
+      <span class="count">{{ (todos$ | async)?.length || 0 }}</span>
+      <span class="label">Total</span>
+    </div>
+  </div>
+
+  <div class="loading" *ngIf="loading$ | async">Loading...</div>
+  <div class="error" *ngIf="error$ | async as error">{{ error }}</div>
+
+  <ul class="todo-list">
+    <li
+      class="todo-item"
+      *ngFor="let todo of todos$ | async"
+      [ngClass]="todo.isCompleted ? 'done' : 'pending'"
+    >
+      <div class="todo-left">
+        <div class="todo-circle" [ngClass]="{ done: todo.isCompleted }"></div>
+
+        <div class="todo-content">
+          <div class="todo-title">{{ todo.title }}</div>
+          <div class="todo-meta">
+            <span class="todo-badge">
+              {{ todo.isCompleted ? 'Done' : 'Pending' }}
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <div class="todo-actions">
+        <button class="toggle-btn" (click)="toggleTodo(todo)">Toggle</button>
+        <button class="delete-btn" (click)="deleteTodo(todo.id)">Delete</button>
+      </div>
+    </li>
+  </ul>
+</div>

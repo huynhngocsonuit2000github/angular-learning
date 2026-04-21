@@ -1,0 +1,77 @@
+<mat-card class="post-card">
+  <mat-card-content class="post-card__content">
+    <div class="post-header">
+      <div class="post-user">
+        <img class="avatar" [src]="post.avatarUrl" [alt]="post.authorName" />
+
+        <div class="post-user__info">
+          <div class="post-user__top-line">
+            <span class="author-name">{{ post.authorName }}</span>
+            <span class="dot">·</span>
+            <span class="author-username">{{ post.authorUsername }}</span>
+          </div>
+
+          <div class="post-user__meta">
+            <span>{{ post.createdAt }}</span>
+            <span class="dot">·</span>
+            <mat-icon class="meta-icon">{{ visibilityIcon }}</mat-icon>
+          </div>
+        </div>
+      </div>
+
+      <button mat-icon-button type="button" aria-label="More actions">
+        <mat-icon>more_horiz</mat-icon>
+      </button>
+    </div>
+
+    <div class="post-body">
+      <p class="post-text">
+        {{ post.content }}
+      </p>
+
+      <div class="hashtags" *ngIf="post.hashtags?.length">
+        <span class="hashtag" *ngFor="let tag of post.hashtags"> #{{ tag }} </span>
+      </div>
+    </div>
+
+    <div class="post-image" *ngIf="post.imageUrl">
+      <img [src]="post.imageUrl" alt="Post image" />
+    </div>
+
+    <div class="post-stats">
+      <div class="post-stats__left">
+        <div class="like-badge">
+          <mat-icon>favorite</mat-icon>
+        </div>
+        <span>{{ formatNumber(post.likeCount) }}</span>
+      </div>
+
+      <div class="post-stats__right">
+        <span>{{ formatNumber(post.commentCount) }} comments</span>
+        <span>{{ formatNumber(post.shareCount) }} shares</span>
+      </div>
+    </div>
+
+    <div class="post-actions">
+      <button mat-button type="button">
+        <mat-icon>favorite_border</mat-icon>
+        <span>Like</span>
+      </button>
+
+      <button mat-button type="button">
+        <mat-icon>chat_bubble_outline</mat-icon>
+        <span>Comment</span>
+      </button>
+
+      <button mat-button type="button">
+        <mat-icon>share</mat-icon>
+        <span>Share</span>
+      </button>
+
+      <button mat-button type="button">
+        <mat-icon>bookmark_border</mat-icon>
+        <span>Save</span>
+      </button>
+    </div>
+  </mat-card-content>
+</mat-card>

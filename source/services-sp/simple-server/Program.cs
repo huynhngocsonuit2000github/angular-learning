@@ -184,5 +184,60 @@ public class RolesController : ControllerBase
     // Return all the roles
     [HttpGet]
     public IActionResult GetRoles() => Ok(Roles);
+}
 
+[ApiController]
+[Route("todos")]
+public class TodosController : ControllerBase
+{
+    private static readonly List<Todo> Todos = new()
+    {
+        new Todo { Id = 1, Title = "Learn C#", IsCompleted = true },
+        new Todo { Id = 2, Title = "Build an API", IsCompleted = false }
+    };
+
+    // Return all the todos
+    [HttpGet]
+    public IActionResult GetTodos() => Ok(Todos);
+
+    // Create a new Todo item
+    [HttpPost]
+    public IActionResult CreateTodo(Todo todo)
+    { 
+        todo.Id = Todos.Count == 0 ? 1 : Todos.Max(t => t.Id) + 1;
+
+        Todos.Add(todo);
+        return Created($"/todos/{todo.Id}", todo);
+    }
+
+    // Update a Todo item by ID
+    [HttpPut("{id}")]
+    public IActionResult UpdateTodo(int id, Todo updatedTodo)
+    {
+        var todo = Todos.FirstOrDefault(t => t.Id == id);
+        if (todo is null) return NotFound();
+
+        todo.Title = updatedTodo.Title;
+        todo.IsCompleted = updatedTodo.IsCompleted;
+
+        return Ok(todo);
+    }
+
+    // Delete a Todo item by ID
+    [HttpDelete("{id}")]
+    public IActionResult DeleteTodo(int id)
+    {
+        var todo = Todos.FirstOrDefault(t => t.Id == id);
+        if (todo is null) return NotFound();
+
+        Todos.Remove(todo);
+        return NoContent();
+    }
+}
+
+public class Todo
+{
+    public int Id { get; set; }
+    public string Title { get; set; } = string.Empty;
+    public bool IsCompleted { get; set; } = false;
 }
